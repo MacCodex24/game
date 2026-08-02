@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#05060f">
+<title>NEXUS FC — Ultimate Football</title>
+<link rel="stylesheet" type="text/css" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+
+<canvas id="bgfx"></canvas>
+
+<!-- Loading -->
+<div id="loader">
+  <div class="logo-mark">NEXUS&nbsp;FC</div>
+  <div class="logo-sub">Ultimate Football Engine</div>
+  <div class="bar"><i id="loadbar"></i></div>
+  <div class="load-txt" id="loadtxt">Booting WebGL core…</div>
+</div>
+
+<!-- App -->
+<div id="app">
+  <header>
+    <button class="menu-btn" onclick="document.querySelector('nav').classList.toggle('open')">☰</button>
+    <div class="brand"><span class="dot"></span> NEXUS <span>FC</span></div>
+    <div class="spacer"></div>
+    <div class="wallet">
+      <div class="coin"><span class="ic gold">◈</span><b id="coins">24,850</b></div>
+      <div class="coin"><span class="ic gem">◆</span><b id="gems">312</b></div>
+    </div>
+    <div class="avatar" title="Profile">AX</div>
+  </header>
+
+  <div class="body">
+    <nav id="nav">
+      <div class="nav-sep">Play</div>
+      <div class="nav-item active" data-page="home"><span class="gl">🏠</span> Dashboard</div>
+      <div class="nav-item" data-page="play"><span class="gl">⚽</span> Quick Match</div>
+      <div class="nav-item" data-page="modes"><span class="gl">🎮</span> Game Modes</div>
+      <div class="nav-item" data-page="tourney"><span class="gl">🏆</span> Tournaments</div>
+      <div class="nav-sep">Club</div>
+      <div class="nav-item" data-page="squad"><span class="gl">👥</span> Squad</div>
+      <div class="nav-item" data-page="manage"><span class="gl">🛠️</span> Management</div>
+      <div class="nav-item" data-page="stadium"><span class="gl">🏟️</span> Stadium</div>
+      <div class="nav-sep">Online</div>
+      <div class="nav-item" data-page="ranked"><span class="gl">📊</span> Leaderboards</div>
+      <div class="nav-item" data-page="store"><span class="gl">🛒</span> Store & Pass</div>
+      <div class="nav-item" data-page="social"><span class="gl">💬</span> Social</div>
+    </nav>
+
+    <main>
+      <!-- HOME -->
+      <section class="page show" id="page-home">
+        <div class="hero">
+          <h1>Welcome back, Champion.</h1>
+          <p>Your season awaits. Season 4 "Neon Ascension" is live — climb the divisions, unlock elite talents, and dominate the global arena.</p>
+          <button class="btn" onclick="startGame('Kickoff Match')">▶ Play Now</button>
+          <button class="btn ghost" onclick="go('tourney')">Enter Tournament</button>
+        </div>
+
+        <div class="grid g4" style="margin-bottom:24px;">
+          <div class="card"><div class="stat"><span class="n">1,842</span><span class="l">Global Rank</span></div><div class="prog"><i style="width:72%"></i></div></div>
+          <div class="card"><div class="stat"><span class="n">87</span><span class="l">Club Overall</span></div><div class="prog"><i style="width:87%"></i></div></div>
+          <div class="card"><div class="stat"><span class="n">63%</span><span class="l">Win Rate</span></div><div class="prog"><i style="width:63%"></i></div></div>
+          <div class="card"><div class="stat"><span class="n">Div 2</span><span class="l">League Division</span></div><div class="prog"><i style="width:40%"></i></div></div>
+        </div>
+
+        <div class="page-title" style="font-size:20px;margin-bottom:14px;">Featured</div>
+        <div class="grid g3">
+          <div class="card" onclick="go('tourney')"><div class="emoji">🏆</div><h3>Neon Champions Cup</h3><p>256-team live bracket. Winner takes the mega prize pool.</p><span class="tag live">● LIVE NOW</span></div>
+          <div class="card" onclick="go('store')"><div class="emoji">🎟️</div><h3>Season 4 Battle Pass</h3><p>50 tiers of rewards, exclusive kits & elite scout tokens.</p><span class="tag hot">HOT</span></div>
+          <div class="card" onclick="startGame('Penalty Shootout')"><div class="emoji">🥅</div><h3>Penalty Shootout</h3><p>Cool nerves. Perfect aim. Instant glory in sudden death.</p><span class="tag new">PLAYABLE</span></div>
+        </div>
+      </section>
+
+      <!-- PLAY -->
+      <section class="page" id="page-play">
+        <div class="page-title">Quick Match<small>Jump straight into 3D action — playable in-browser demo</small></div>
+        <div class="grid g2" style="margin-top:20px;">
+          <div class="card" onclick="startGame('Free Kick Trainer')"><h3>⚽ Free Kick Trainer</h3><p>Aim, charge your power and bend it into the top corner. Beat the keeper for max points.</p><button class="btn" style="margin-top:16px;pointer-events:none;">Play 3D →</button></div>
+          <div class="card" onclick="startGame('Penalty Shootout')"><h3>🥅 Penalty Shootout</h3><p>Best-of-five sudden-death shootout against an AI goalkeeper with reactive dives.</p><button class="btn purple" style="margin-top:16px;pointer-events:none;">Play 3D →</button></div>
+        </div>
+        <div class="card" style="margin-top:16px;cursor:default;">
+          <h3>🎮 Controls</h3>
+          <p style="margin-top:8px;">Desktop: <b>◀ ▶ arrows / A D</b> to aim · Hold <b>SPACE</b> to charge power, release to shoot.<br>Mobile: Use on-screen <b>AIM</b> buttons and hold <b>SHOOT</b>.</p>
+        </div>
+      </section>
+
+      <!-- MODES -->
+      <section class="page" id="page-modes">
+        <div class="page-title">Game Modes<small>Choose your path to greatness</small></div>
+        <div class="grid g3" style="margin-top:20px;">
+          <div class="card" onclick="startGame('Career Match')"><div class="emoji">🎯</div><h3>Career Mode</h3><p>Rise from amateur to legend across dynamic seasons.</p></div>
+          <div class="card" onclick="startGame('Online Match')"><div class="emoji">🌐</div><h3>Online Multiplayer</h3><p>Cross-platform ranked matches via Socket.IO.</p><span class="tag live">● 42,109 online</span></div>
+          <div class="card" onclick="go('tourney')"><div class="emoji">🏆</div><h3>Tournament</h3><p>Single & double elimination brackets.</p></div>
+          <div class="card" onclick="startGame('League Match')"><div class="emoji">📋</div><h3>League Mode</h3><p>Full home-and-away season simulation.</p></div>
+          <div class="card" onclick="startGame('Friendly')"><div class="emoji">🤝</div><h3>Friendly Match</h3><p>Casual games, no stakes, pure fun.</p></div>
+          <div class="card" onclick="startGame('Practice Arena')"><div class="emoji">🎪</div><h3>Practice Arena</h3><p>Master skills in the training ground.</p></div>
+          <div class="card" onclick="startGame('Penalty Shootout')"><div class="emoji">🥅</div><h3>Penalty Shootout</h3><p>Nerve-wracking sudden death drama.</p></div>
+          <div class="card" onclick="openModal('Custom Tournament Creator','Build your own bracket — set entry fees, team count, rules and prize distribution. Full creator UI available in the production build.')"><div class="emoji">🧩</div><h3>Custom Creator</h3><p>Design your dream tournament.</p></div>
+        </div>
+      </section>
+
+      <!-- TOURNAMENTS -->
+      <section class="page" id="page-tourney">
+        <div class="page-title">Live Tournaments<small>Winner-Takes-Prize · Fair skill-based matchmaking</small></div>
+        <div class="grid g3" style="margin-top:20px;">
+          <div class="card">
+            <h3>🏆 Neon Champions Cup</h3>
+            <p>256 players · Single elimination</p>
+            <div style="display:flex;justify-content:space-between;margin-top:14px;font-size:13px;">
+              <span style="color:var(--muted)">Entry</span><b>500 ◈</b></div>
+            <div style="display:flex;justify-content:space-between;font-size:13px;margin-top:4px;">
+              <span style="color:var(--muted)">Prize Pool</span><b style="color:var(--green)">96,000 ◈</b></div>
+            <button class="btn" style="margin-top:16px;width:100%;justify-content:center;" onclick="enterTourney('Neon Champions Cup',500)">Enter</button>
+            <span class="tag live" style="margin-top:12px;">● 214/256 joined</span>
+          </div>
+          <div class="card">
+            <h3>💎 Diamond Elite Series</h3>
+            <p>64 players · Double elimination</p>
+            <div style="display:flex;justify-content:space-between;margin-top:14px;font-size:13px;"><span style="color:var(--muted)">Entry</span><b>50 ◆</b></div>
+            <div style="display:flex;justify-content:space-between;font-size:13px;margin-top:4px;"><span style="color:var(--muted)">Prize Pool</span><b style="color:var(--green)">2,400 ◆</b></div>
+            <button class="btn purple" style="margin-top:16px;width:100%;justify-content:center;" onclick="enterTourney('Diamond Elite Series',50)">Enter</button>
+            <span class="tag hot" style="margin-top:12px;">Starts in 12m</span>
+          </div>
+          <div class="card">
+            <h3>🌱 Rookie Rumble</h3>
+            <p>32 players · Beginner friendly</p>
+            <div style="display:flex;justify-content:space-between;margin-top:14px;font-size:13px;"><span style="color:var(--muted)">Entry</span><b>Free</b></div>
+            <div style="display:flex;justify-content:space-between;font-size:13px;margin-top:4px;"><span style="color:var(--muted)">Prize Pool</span><b style="color:var(--green)">5,000 ◈</b></div>
+            <button class="btn" style="margin-top:16px;width:100%;justify-content:center;" onclick="enterTourney('Rookie Rumble',0)">Enter Free</button>
+            <span class="tag new" style="margin-top:12px;">NEW</span>
+          </div>
+        </div>
+        <div class="card" style="margin-top:20px;cursor:default;border-color:rgba(57,255,136,.3)">
+          <h3>🛡️ Fair Play Guarantee</h3>
+          <p style="margin-top:8px;">Secure payment verification · Skill-based matchmaking · Anti-cheat protection · Age verification · Responsible gaming notices. This is a <b>Winner-Takes-Prize</b> system, not gambling.</p>
+        </div>
+      </section>
+
+      <!-- SQUAD -->
+      <section class="page" id="page-squad">
+        <div class="page-title">First Team Squad<small>NEXUS United · 4-3-3 Formation</small></div>
+        <div class="chip-row">
+          <div class="chip on">All</div><div class="chip">Attack</div><div class="chip">Midfield</div><div class="chip">Defence</div><div class="chip">Goalkeepers</div>
+        </div>
+        <div class="plist" id="squadList" style="margin-top:18px;"></div>
+      </section>
+
+      <!-- MANAGEMENT -->
+      <section class="page" id="page-manage">
+        <div class="page-title">Team Management<small>Build a dynasty</small></div>
+        <div class="grid g4" style="margin-top:20px;">
+          <div class="card" onclick="openModal('Club Logo Creator','Design a fully custom crest with shapes, gradients, and neon effects. Vector-based creator in production build.')"><div class="emoji">🎨</div><h3>Logo Creator</h3></div>
+          <div class="card" onclick="openModal('Jersey Designer','Craft home, away & third kits with pattern layers and sponsor slots.')"><div class="emoji">👕</div><h3>Jersey Designer</h3></div>
+          <div class="card" onclick="openModal('Player Transfers','Scout the global market, negotiate fees & wages, and sign world-class talent.')"><div class="emoji">🔁</div><h3>Transfers</h3></div>
+          <div class="card" onclick="openModal('Scouts','Deploy scouts to regions to uncover hidden wonderkids.')"><div class="emoji">🔍</div><h3>Scouts</h3></div>
+          <div class="card" onclick="openModal('Academy','Develop youth prospects into future superstars.')"><div class="emoji">🎓</div><h3>Academy</h3></div>
+          <div class="card" onclick="openModal('Contracts','Manage player wages, bonuses & renewals.')"><div class="emoji">📜</div><h3>Contracts</h3></div>
+          <div class="card" onclick="openModal('Training','Weekly training plans to boost attributes.')"><div class="emoji">🏋️</div><h3>Training</h3></div>
+          <div class="card" onclick="openModal('Tactics & Formations','Set your formation, instructions & set-pieces.')"><div class="emoji">📐</div><h3>Tactics</h3></div>
+        </div>
+        <div class="card" style="margin-top:16px;cursor:default;">
+          <h3>🧪 Team Chemistry</h3>
+          <div class="prog"><i style="width:78%"></i></div>
+          <p style="margin-top:8px;">78% — Strong link-up between your front three. Improve full-back partnerships to reach elite chemistry.</p>
+        </div>
+      </section>
+
+      <!-- STADIUM -->
+      <section class="page" id="page-stadium">
+        <div class="page-title">Stadium Builder<small>NEXUS Arena · Capacity 62,400</small></div>
+        <div class="grid g3" style="margin-top:20px;">
+          <div class="card"><div class="emoji">🏟️</div><h3>Main Stand</h3><p>Level 4 · +8% match revenue</p><button class="btn ghost" style="margin-top:12px;pointer-events:none">Upgrade · 12,000 ◈</button></div>
+          <div class="card"><div class="emoji">💡</div><h3>Floodlights</h3><p>HDR Neon · Level 3</p><button class="btn ghost" style="margin-top:12px;pointer-events:none">Upgrade · 8,000 ◈</button></div>
+          <div class="card"><div class="emoji">📺</div><h3>Big Screen</h3><p>4K Replay Board · Level 2</p><button class="btn ghost" style="margin-top:12px;pointer-events:none">Upgrade · 6,500 ◈</button></div>
+        </div>
+        <div class="card" style="margin-top:16px;cursor:default;"><h3>🌦️ Match Atmosphere</h3><p style="margin-top:8px;">Dynamic weather, day/night cycle, crowd chants & pyro all active. Preview the atmosphere in a live match.</p><button class="btn" style="margin-top:14px;" onclick="startGame('Stadium Showcase')">Preview 3D →</button></div>
+      </section>
+
+      <!-- LEADERBOARDS -->
+      <section class="page" id="page-ranked">
+        <div class="page-title">Global Leaderboards<small>Season 4 · Elite Division</small></div>
+        <div class="plist" id="lbList" style="margin-top:18px;"></div>
+      </section>
+
+      <!-- STORE -->
+      <section class="page" id="page-store">
+        <div class="page-title">Store & Battle Pass<small>Season 4 "Neon Ascension"</small></div>
+        <div class="card" style="margin-top:20px;cursor:default;background:linear-gradient(120deg,rgba(168,85,247,.3),rgba(255,61,129,.2));">
+          <h3>🎟️ Battle Pass — Tier 27 / 50</h3>
+          <div class="prog"><i style="width:54%"></i></div>
+          <p style="margin-top:8px;">Next reward: Legendary "Aurora" kit at Tier 28.</p>
+          <button class="btn purple" style="margin-top:14px;" onclick="openModal('Battle Pass','Unlock the Premium track: 50 tiers of exclusive kits, coins, gems and elite scout tokens.')">Upgrade to Premium</button>
+        </div>
+        <div class="page-title" style="font-size:18px;margin:22px 0 12px;">Coin Packs</div>
+        <div class="grid g4">
+          <div class="card" onclick="buy('Starter',5000,'◈')"><div class="emoji">◈</div><h3>5,000 Coins</h3><button class="btn" style="margin-top:12px;width:100%;justify-content:center;pointer-events:none">$1.99</button></div>
+          <div class="card" onclick="buy('Pro',30000,'◈')"><div class="emoji">◈</div><h3>30,000 Coins</h3><span class="tag hot">+15% BONUS</span><button class="btn" style="margin-top:12px;width:100%;justify-content:center;pointer-events:none">$9.99</button></div>
+          <div class="card" onclick="buy('Gems',500,'◆')"><div class="emoji">◆</div><h3>500 Gems</h3><button class="btn purple" style="margin-top:12px;width:100%;justify-content:center;pointer-events:none">$4.99</button></div>
+          <div class="card" onclick="buy('Mega',3000,'◆')"><div class="emoji">◆</div><h3>3,000 Gems</h3><span class="tag new">BEST VALUE</span><button class="btn purple" style="margin-top:12px;width:100%;justify-content:center;pointer-events:none">$24.99</button></div>
+        </div>
+      </section>
+
+      <!-- SOCIAL -->
+      <section class="page" id="page-social">
+        <div class="page-title">Social Hub<small>Friends · Global Chat · Voice</small></div>
+        <div class="grid g2" style="margin-top:20px;align-items:start;">
+          <div class="card" style="cursor:default;">
+            <h3>👥 Friends Online</h3>
+            <div class="plist" style="margin-top:12px;" id="friendsList"></div>
+          </div>
+          <div class="card" style="cursor:default;">
+            <h3>💬 Global Chat</h3>
+            <div id="chatBox" style="margin-top:12px;height:220px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;font-size:13px;"></div>
+            <div style="display:flex;gap:8px;margin-top:12px;">
+              <input class="fld" id="chatInput" style="margin:0;" placeholder="Say something…" onkeydown="if(event.key==='Enter')sendChat()">
+              <button class="btn" style="padding:12px 18px;" onclick="sendChat()">➤</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<!-- 3D GAME OVERLAY -->
+<div id="game">
+  <canvas id="gl-canvas"></canvas>
+  <div class="hud">
+    <div class="scoreboard">
+      <div class="sb-team"><div class="sb-badge" style="background:linear-gradient(135deg,#2b6bff,#00e5ff)"></div>NXS</div>
+      <div class="sb-score" id="scoreYou">0</div>
+      <div class="sb-time" id="gameMode">MATCH</div>
+      <div class="sb-score" id="scoreCpu">0</div>
+      <div class="sb-team">RIV<div class="sb-badge" style="background:linear-gradient(135deg,#ff3d81,#a855f7)"></div></div>
+    </div>
+    <div class="game-msg" id="gameMsg">GOAL!</div>
+    <div class="hint" id="gameHint">Aim with ◀ ▶ · Hold SHOOT to charge power</div>
+    <div class="power-wrap">
+      <div class="power-lbl">POWER</div>
+      <div class="power-bar"><i id="powerFill"></i></div>
+    </div>
+    <div class="aim">
+      <button class="aim-btn" id="aimL">◀ AIM</button>
+      <button class="aim-btn" id="aimR">AIM ▶</button>
+    </div>
+    <div class="g-controls">
+      <button class="g-btn exit" onclick="exitGame()">✕ Exit</button>
+      <button class="g-btn shoot" id="shootBtn">⚡ SHOOT</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal -->
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <span class="close-x" onclick="closeModal()">✕</span>
+    <h2 id="modalTitle">Title</h2>
+    <p id="modalBody">Body</p>
+    <button class="btn" style="width:100%;justify-content:center;" onclick="closeModal()">Got it</button>
+  </div>
+</div>
+ <script src="index.js"></script>
+</body>
+</html>
