@@ -1,0 +1,5 @@
+# This project is frontend-only.
+# No Python packages are required.
+
+# To run locally:
+# python -m http.server
